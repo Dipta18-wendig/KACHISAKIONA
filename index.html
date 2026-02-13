@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Message For You ❤️</title>
+    <style>
+        body {
+            background-color: #fff5f7;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 30px;
+            box-shadow: 0 15px 50px rgba(255, 77, 109, 0.15);
+            max-width: 650px; /* Wider container */
+            width: 100%;
+            z-index: 10;
+            text-align: center;
+        }
+
+        /* LARGE PHOTO STYLING */
+        .photo-frame {
+            width: 100%; /* Takes full width of container */
+            max-width: 500px; /* Larger cap */
+            aspect-ratio: 4 / 5; /* Professional portrait ratio */
+            margin: 0 auto 30px;
+            border-radius: 20px;
+            border: 8px solid #fff;
+            outline: 2px solid #ff4d6d;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        h1 { color: #ff4d6d; font-size: 2rem; margin-bottom: 15px; }
+
+        .message {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #444;
+            margin-bottom: 30px;
+            text-align: left; /* Easier to read long messages */
+            padding: 0 10px;
+            white-space: pre-wrap;
+        }
+
+        .question {
+            font-size: 1.8rem;
+            color: #c9184a;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+            height: 80px; /* Space for growing button */
+        }
+
+        button {
+            padding: 15px 35px;
+            font-size: 1.3rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        #yesBtn { background-color: #ff4d6d; color: white; box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4); }
+        #noBtn { background-color: #f0f0f0; color: #777; position: relative; }
+
+        /* Animations */
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1;
+            animation: heartUp 4s linear forwards;
+        }
+
+        @keyframes heartUp {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="photo-frame">
+            <img src="WhatsApp Image 2026-02-13 at 22.18.14.jpeg" alt="Our Moment">
+        </div>
+
+        <h1>For My Favorite Person ❤️</h1>
+        
+        <div class="message">
+           
+            
+            Teri har adda pe marta hoon
+            Teri baare mein hi humesa sochta hoon
+            Meri har khushi ki muhabza h tu
+            Teri inhi aadaton se hoon rubaru
+            Tere liye sab kuch karu  kyunki  Racoon will always  love you the true
+        </div>
+
+        <div class="question">Will you be my Valentine?</div>
+
+        <div class="buttons">
+            <button id="yesBtn" onclick="celebrate()">YES! ✨</button>
+            <button id="noBtn" onmouseover="moveButton()">No</button>
+        </div>
+    </div>
+
+    <script>
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = ['❤️','💖','💝','💕'][Math.floor(Math.random()*4)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+            heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
+        setInterval(createHeart, 300);
+
+        function moveButton() {
+            const btn = document.getElementById('noBtn');
+            const yesBtn = document.getElementById('yesBtn');
+            
+            // Move "No" button
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+            
+            // Make "Yes" grow bigger
+            const currentSize = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+            yesBtn.style.fontSize = (currentSize + 4) + 'px';
+            yesBtn.style.padding = (currentSize + 2) + 'px ' + (currentSize * 2.5) + 'px';
+        }
+
+        function celebrate() {
+            document.querySelector('.container').innerHTML = `
+                <h1 style="font-size: 3.5rem;">Happy valentine's day my pasandita aurat 🥰</h1>
+                <p style="font-size: 1.5rem;">I knew you'd say yes!</p>
+                <div style="font-size: 5rem; margin-top: 20px;">🌹💍✨</div>
+                <p style="margin-top: 20px; color: #ff4d6d;">I can't wait to spend the day with you.Loads of love to Kachisakiona</p>
+            `;
+            // Shower of hearts
+            for(let i=0; i<100; i++) setTimeout(createHeart, i*30);
+        }
+    </script>
+</body>
+</html>
